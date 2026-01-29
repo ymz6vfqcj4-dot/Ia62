@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>IA62 – Trade Discipline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>IA62 – Pode Operar?</h1>
+
+<label>Tendência</label>
+<select id="tendencia">
+  <option value="alta">Alta</option>
+  <option value="baixa">Baixa</option>
+</select>
+
+<label>EMA 9</label>
+<input type="number" id="ema9">
+
+<label>EMA 21</label>
+<input type="number" id="ema21">
+
+<label>RSI</label>
+<input type="number" id="rsi">
+
+<label>Pullback confirmado?</label>
+<select id="pullback">
+  <option value="true">Sim</option>
+  <option value="false">Não</option>
+</select>
+
+<button onclick="analisar()">Analisar</button>
+
+<h2 id="resultado"></h2>
+
+<script src="app.js"></script>
+</body>
+</html>
+function podeOperar(d) {
+  if (
+    d.tendencia === "alta" &&
+    d.ema9 > d.ema21 &&
+    d.rsi >= 40 && d.rsi <= 55 &&
+    d.pullback
+  ) return "CALL";
+
+  if (
+    d.tendencia === "baixa" &&
+    d.ema9 < d.ema21 &&
+    d.rsi >= 55 && d.rsi <= 60 &&
+    d.pullback
+  ) return "PUT";
+
+  return "NÃO OPERAR";
+}
+
+function analisar() {
+  const dados = {
+    tendencia: document.getElementById("tendencia").value,
+    ema9: Number(ema9.value),
+    ema21: Number(ema21.value),
+    rsi: Number(rsi.value),
+    pullback: pullback.value === "true"
+  };
+
+  document.getElementById("resultado").innerText =
+    "Resultado: " + podeOperar(dados);
+} body {
+  font-family: Arial, sans-serif;
+  background: #0f1115;
+  color: #fff;
+  padding: 20px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: none;
+}
+
+button {
+  background: #00ff99;
+  font-weight: bold;
+} {
+  "name": "IA62 Trade Discipline",
+  "short_name": "IA62",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#00ff99"
+}
